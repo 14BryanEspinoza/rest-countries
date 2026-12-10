@@ -1,15 +1,24 @@
 {
-  "name": "Rest-Countries",
+  "name": "rest-countries",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    
+  "type": "module",
+  "description": "Explorador de países con Astro 7, TypeScript y Tailwind CSS v4.",
+  "author": "Bryan Espinoza",
+  "license": "MIT",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": "^22.22.3 || ^24.16.0 || >=26.3.0"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "packageManager": "pnpm@10.8.0",
+  "keywords": [
+    "astro",
+    "frontend-mentor",
+    "rest-countries",
+    "tailwindcss",
+    "typescript"
+  ],
+  "allowScripts": {
+    "esbuild": true
+  },
   "dependencies": {
     "@tailwindcss/cli": "^4.1.11",
     "jquery": "^3.7.1",
