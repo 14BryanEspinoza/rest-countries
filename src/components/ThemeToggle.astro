@@ -1,0 +1,30 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  class="flex cursor-pointer items-center gap-2 rounded-md px-1 py-1 text-sm font-semibold text-ink transition-opacity hover:opacity-70"
+  aria-label="Cambiar el tema de color"
+  aria-pressed="false"
+>
+  <Icon
+    name="lucide:moon"
+    class="theme-toggle__icon-dark size-4"
+    aria-hidden="true"
+  />
+  <Icon
+    name="lucide:sun"
+    class="theme-toggle__icon-light size-4"
+    aria-hidden="true"
+  />
+  <span class="theme-toggle__label-dark">Modo oscuro</span>
+  <span class="theme-toggle__label-light">Modo claro</span>
+</button>
+
+<script>
+  import { initThemeToggle } from "@scripts/theme";
+
+  initThemeToggle();
+</script>

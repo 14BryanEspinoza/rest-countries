@@ -14,6 +14,7 @@ export default defineConfig({
       "@layouts": src("layouts"),
       "@lib": src("lib"),
       "@metadata": src("metadata"),
+      "@scripts": src("scripts"),
       "@sections": src("sections"),
       "@styles": src("styles"),
     },
