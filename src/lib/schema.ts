@@ -7,10 +7,10 @@ const currencySchema = z.object({
 });
 
 const languageSchema = z.object({
-  iso639_1: z.string(),
+  iso639_1: z.string().optional(),
   iso639_2: z.string(),
   name: z.string(),
-  nativeName: z.string(),
+  nativeName: z.string().optional(),
 });
 
 const regionalBlocSchema = z.object({
@@ -145,9 +145,9 @@ export function normalizeCountry(raw: RawCountry): Country {
     flagPng: raw.flags.png,
     borders: raw.borders,
     currencies: raw.currencies,
-    languages: raw.languages.map(({ name, nativeName }) => ({
-      name,
-      nativeName,
+    languages: raw.languages.map((language) => ({
+      name: language.name,
+      nativeName: language.nativeName ?? language.name,
     })),
     timezones: raw.timezones,
     tld: raw.topLevelDomain,
