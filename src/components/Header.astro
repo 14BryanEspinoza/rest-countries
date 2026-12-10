@@ -1,0 +1,16 @@
+---
+import ThemeToggle from "@components/ThemeToggle.astro";
+import { withBase } from "@lib/paths";
+---
+
+<header class="bg-card shadow-card">
+  <div class="mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-20">
+    <a
+      href={withBase("/")}
+      class="text-base font-extrabold tracking-tight text-ink sm:text-2xl"
+    >
+      ¿Dónde en el mundo?
+    </a>
+    <ThemeToggle />
+  </div>
+</header>

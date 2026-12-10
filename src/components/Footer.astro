@@ -1,0 +1,21 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex w-full max-w-[1440px] flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-20">
+    <p>
+      {"Datos de "}
+      <a
+        href="https://restcountries.com"
+        class="font-semibold underline underline-offset-2 hover:text-ink"
+        rel="noreferrer noopener"
+        target="_blank"
+      >
+        REST Countries
+      </a>
+      .
+    </p>
+    <p>Reto de Frontend Mentor · {year}</p>
+  </div>
+</footer>

@@ -12,7 +12,8 @@
       "@lib/*": ["src/lib/*"],
       "@metadata/*": ["src/metadata/*"],
       "@sections/*": ["src/sections/*"],
-      "@styles/*": ["src/styles/*"]
+      "@styles/*": ["src/styles/*"],
+      "@scripts/*": ["src/scripts/*"]
     }
   }
 }
