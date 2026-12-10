@@ -29,6 +29,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "prepare": "husky"
   },
   "dependencies": {
@@ -44,6 +46,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.11",
     "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
     "eslint": "^10.13.0",
     "eslint-plugin-astro": "^3.2.1",
     "eslint-plugin-tailwindcss": "^4.4.0",
@@ -53,6 +56,7 @@
     "prettier-plugin-astro": "^1.1.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "~5.7.3",
-    "typescript-eslint": "^8.72.0"
+    "typescript-eslint": "^8.72.0",
+    "vitest": "^5.1.2"
   }
 }
