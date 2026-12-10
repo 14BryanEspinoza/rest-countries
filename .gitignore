@@ -42,3 +42,6 @@ Thumbs.db
 # Astro
 /.astro
 *.tsbuildinfo
+
+# Local task log
+/odd
