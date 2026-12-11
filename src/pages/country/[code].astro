@@ -1,0 +1,110 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { countries, getBorderCountries } from "@lib/countries";
+import {
+  formatCurrencyList,
+  formatLanguageList,
+  formatPopulation,
+} from "@lib/format";
+import { withBase } from "@lib/paths";
+import { REGION_LABELS, formatSubregion, type Country } from "@lib/schema";
+
+export function getStaticPaths() {
+  return countries.map((country) => ({
+    params: { code: country.code.toLowerCase() },
+    props: { country },
+  }));
+}
+
+interface Props {
+  country: Country;
+}
+
+const { country } = Astro.props;
+const borders = getBorderCountries(country);
+const title = `${country.name} | Rest Countries`;
+const description = `${country.name}: población, región, capital, moneda e idiomas.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 lg:px-20 lg:py-16">
+    <a
+      href={withBase("/")}
+      class="inline-flex h-12 items-center gap-2 rounded-md bg-card px-8 text-sm font-semibold shadow-card transition-opacity hover:opacity-70"
+    >
+      <Icon name="lucide:arrow-left" class="size-4" aria-hidden="true" />
+      Volver
+    </a>
+
+    <div class="mt-12 grid items-center gap-12 lg:grid-cols-2 lg:gap-24">
+      <img
+        src={country.flagSvg}
+        alt={`Bandera de ${country.name}`}
+        width="560"
+        height="373"
+        class="h-auto max-h-[400px] w-full object-contain"
+      />
+
+      <div>
+        <h1 class="text-3xl font-extrabold sm:text-4xl">{country.name}</h1>
+
+        <div class="mt-8 grid gap-x-10 gap-y-6 text-sm sm:grid-cols-2">
+          <dl class="space-y-2">
+            <div class="flex gap-1">
+              <dt class="font-semibold">Nombre nativo:</dt>
+              <dd>{country.nativeName}</dd>
+            </div>
+            <div class="flex gap-1">
+              <dt class="font-semibold">Población:</dt>
+              <dd>{formatPopulation(country.population)}</dd>
+            </div>
+            <div class="flex gap-1">
+              <dt class="font-semibold">Región:</dt>
+              <dd>{REGION_LABELS[country.region]}</dd>
+            </div>
+            <div class="flex gap-1">
+              <dt class="font-semibold">Subregión:</dt>
+              <dd>{formatSubregion(country.subregion)}</dd>
+            </div>
+            <div class="flex gap-1">
+              <dt class="font-semibold">Capital:</dt>
+              <dd>{country.capital ?? "—"}</dd>
+            </div>
+          </dl>
+
+          <dl class="space-y-2">
+            <div class="flex gap-1">
+              <dt class="font-semibold">Dominio de nivel superior:</dt>
+              <dd>{country.tld.join(", ")}</dd>
+            </div>
+            <div class="flex gap-1">
+              <dt class="font-semibold">Monedas:</dt>
+              <dd>{formatCurrencyList(country.currencies)}</dd>
+            </div>
+            <div class="flex gap-1">
+              <dt class="font-semibold">Idiomas:</dt>
+              <dd>{formatLanguageList(country.languages)}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="mt-12 flex flex-wrap items-center gap-3">
+          <h2 class="text-sm font-semibold">Países fronterizos:</h2>
+          {borders.length === 0 ? (
+            <p class="text-sm text-muted">Ninguno</p>
+          ) : (
+            borders.map((border) => (
+              <a
+                href={withBase(`/country/${border.code.toLowerCase()}`)}
+                class="rounded-md bg-card px-6 py-1.5 text-sm shadow-card transition-opacity hover:opacity-70"
+              >
+                {border.name}
+              </a>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

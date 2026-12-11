@@ -1,5 +1,6 @@
 ---
 import { formatPopulation } from "@lib/format";
+import { withBase } from "@lib/paths";
 import { REGION_LABELS, type Country } from "@lib/schema";
 
 interface Props {
@@ -9,7 +10,10 @@ interface Props {
 const { country } = Astro.props;
 ---
 
-<article class="h-full overflow-hidden rounded-md bg-card shadow-card">
+<a
+  href={withBase(`/country/${country.code.toLowerCase()}`)}
+  class="block h-full overflow-hidden rounded-md bg-card shadow-card transition-transform duration-200 hover:-translate-y-1"
+>
   <img
     src={country.flagSvg}
     alt={`Bandera de ${country.name}`}
@@ -36,4 +40,4 @@ const { country } = Astro.props;
       </div>
     </dl>
   </div>
-</article>
+</a>
