@@ -15,7 +15,7 @@ export default defineConfig({
 
   prefetch: true,
 
-  integrations: [icon(), sitemap()],
+  integrations: [icon(), sitemap({ filter: (page) => !page.includes("/404") })],
 
   build: { assets: "assets" },
 
