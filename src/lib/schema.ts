@@ -84,6 +84,40 @@ export const REGION_LABELS: Record<Region, string> = {
   Antarctic: "Antártida",
 };
 
+export const SUBREGION_LABELS: Record<string, string> = {
+  Antarctic: "Antártida",
+  Antarctica: "Antártida",
+  "Australia and New Zealand": "Australia y Nueva Zelanda",
+  Caribbean: "Caribe",
+  "Central America": "Centroamérica",
+  "Central Asia": "Asia Central",
+  "Central Europe": "Europa Central",
+  "Eastern Africa": "África Oriental",
+  "Eastern Asia": "Asia Oriental",
+  "Eastern Europe": "Europa Oriental",
+  Melanesia: "Melanesia",
+  Micronesia: "Micronesia",
+  "Middle Africa": "África Central",
+  "North America": "América del Norte",
+  "Northern Africa": "África del Norte",
+  "Northern America": "América Septentrional",
+  "Northern Europe": "Europa Septentrional",
+  Polynesia: "Polinesia",
+  "South America": "América del Sur",
+  "South Antarctic Ocean": "Océano Antártico Sur",
+  "South-Eastern Asia": "Asia Sudoriental",
+  "Southern Africa": "África Austral",
+  "Southern Asia": "Asia Meridional",
+  "Southern Europe": "Europa Meridional",
+  "Western Africa": "África Occidental",
+  "Western Asia": "Asia Occidental",
+  "Western Europe": "Europa Occidental",
+};
+
+export function formatSubregion(subregion: string): string {
+  return SUBREGION_LABELS[subregion] ?? subregion;
+}
+
 export function normalizeRegion(region: string): Region {
   const normalized = REGION_BY_SOURCE[region];
 
@@ -103,6 +137,8 @@ export interface Currency {
 export interface Language {
   name: string;
   nativeName: string;
+  iso639_1?: string;
+  iso639_2?: string;
 }
 
 export interface Country {
@@ -148,6 +184,8 @@ export function normalizeCountry(raw: RawCountry): Country {
     languages: raw.languages.map((language) => ({
       name: language.name,
       nativeName: language.nativeName ?? language.name,
+      iso639_1: language.iso639_1,
+      iso639_2: language.iso639_2,
     })),
     timezones: raw.timezones,
     tld: raw.topLevelDomain,

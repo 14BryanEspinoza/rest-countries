@@ -1,6 +1,7 @@
 import raw from "@data/countries.json";
 import { describe, expect, it } from "vitest";
 
+import { SUBREGION_LABELS, formatSubregion } from "./schema";
 import {
   byCode,
   buildSearchText,
@@ -125,5 +126,23 @@ describe("buildSearchText", () => {
     const haystack = buildSearchText(getCountryByCode("CIV")!);
 
     expect(haystack).toContain("costa de marfil");
+  });
+});
+
+describe("subregions", () => {
+  it("has a label for every subregion present in the dataset", () => {
+    const missing = new Set<string>();
+
+    for (const country of countries) {
+      if (!(country.subregion in SUBREGION_LABELS)) {
+        missing.add(country.subregion);
+      }
+    }
+
+    expect([...missing]).toEqual([]);
+  });
+
+  it("falls back to the raw value for an unknown subregion", () => {
+    expect(formatSubregion("Atlantis")).toBe("Atlantis");
   });
 });
