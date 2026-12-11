@@ -1,0 +1,83 @@
+---
+import { Icon } from "astro-icon/components";
+import CountryCard from "@components/CountryCard.astro";
+import { buildSearchText, countries } from "@lib/countries";
+import { REGIONS, REGION_LABELS } from "@lib/schema";
+---
+
+<section
+  class="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 sm:py-12 lg:px-20"
+  data-explorer
+>
+  <h1 class="sr-only">Explorador de países</h1>
+
+  <div class="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+    <div class="relative w-full sm:max-w-md">
+      <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-8">
+        <Icon
+          name="lucide:search"
+          class="size-4 text-muted"
+          aria-hidden="true"
+        />
+      </span>
+      <label class="sr-only" for="country-query">
+        Buscar un país
+      </label>
+      <input
+        id="country-query"
+        type="search"
+        data-explorer-query
+        placeholder="Buscar un país..."
+        autocomplete="off"
+        class="h-14 w-full rounded-lg bg-card pr-6 pl-16 text-sm shadow-card placeholder:text-muted"
+      />
+    </div>
+
+    <div class="relative">
+      <label class="sr-only" for="country-region">
+        Filtrar por región
+      </label>
+      <select
+        id="country-region"
+        data-explorer-region
+        class="h-14 w-full appearance-none rounded-lg bg-card pr-12 pl-6 text-sm font-semibold shadow-card sm:w-56"
+      >
+        <option value="">Filtrar por región</option>
+        {REGIONS.map((region) => (
+          <option value={region}>{REGION_LABELS[region]}</option>
+        ))}
+      </select>
+      <Icon
+        name="lucide:chevron-down"
+        class="pointer-events-none absolute top-1/2 right-6 size-4 -translate-y-1/2"
+        aria-hidden="true"
+      />
+    </div>
+  </div>
+
+  <p class="sr-only" role="status" aria-live="polite" data-explorer-status>
+    250 países encontrados
+  </p>
+
+  <ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-20">
+    {countries.map((country) => (
+      <li
+        data-country
+        data-region={country.region}
+        data-search={buildSearchText(country)}
+      >
+        <CountryCard country={country} />
+      </li>
+    ))}
+  </ul>
+
+  <p hidden data-explorer-empty class="py-24 text-center text-muted">
+    No se encontraron países que coincidan con tu búsqueda.
+  </p>
+</section>
+
+<script>
+  import { initExplorer } from "@scripts/explorer";
+
+  initExplorer();
+</script>

@@ -27,6 +27,22 @@ export const byCode = new Map(
   countries.map((country) => [country.code, country]),
 );
 
+/**
+ * Builds the haystack used by the client-side search, normalised once at build
+ * time so the browser only has to normalise the query itself.
+ */
+export function buildSearchText(country: Country): string {
+  return normalizeText(
+    [
+      country.name,
+      country.nameEn,
+      country.nativeName,
+      country.code,
+      country.alpha2,
+    ].join(" "),
+  );
+}
+
 export function getCountryByCode(code: string): Country | undefined {
   return byCode.get(code.toUpperCase());
 }

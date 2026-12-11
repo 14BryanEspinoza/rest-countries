@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   byCode,
+  buildSearchText,
   countries,
   filterCountries,
   getBorderCountries,
@@ -98,5 +99,31 @@ describe("filterCountries", () => {
 
   it("returns every country without a filter", () => {
     expect(filterCountries(countries)).toHaveLength(250);
+  });
+});
+
+describe("buildSearchText", () => {
+  it("normalises every searchable field", () => {
+    const germany = getCountryByCode("DEU")!;
+    const haystack = buildSearchText(germany);
+
+    expect(haystack).toContain("alemania");
+    expect(haystack).toContain("germany");
+    expect(haystack).toContain("deutschland");
+    expect(haystack).toContain("deu");
+    expect(haystack).toContain("de");
+  });
+
+  it("strips diacritics so an unaccented query still matches", () => {
+    const spain = getCountryByCode("ESP")!;
+
+    expect(buildSearchText(spain)).toContain("espana");
+    expect(buildSearchText(spain)).not.toContain("españa");
+  });
+
+  it("matches the same way filterCountries does", () => {
+    const haystack = buildSearchText(getCountryByCode("CIV")!);
+
+    expect(haystack).toContain("costa de marfil");
   });
 });
