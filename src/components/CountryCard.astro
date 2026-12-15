@@ -14,9 +14,10 @@ const { country } = Astro.props;
   href={withBase(`/country/${country.code.toLowerCase()}`)}
   class="block h-full overflow-hidden rounded-md bg-card shadow-card transition-transform duration-200 hover:-translate-y-1"
 >
+  <!-- Decorative: the heading below already names the country inside this link. -->
   <img
     src={country.flagSvg}
-    alt={`Bandera de ${country.name}`}
+    alt=""
     width="320"
     height="192"
     loading="lazy"

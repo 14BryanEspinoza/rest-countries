@@ -111,7 +111,12 @@ const ogImage = new URL(
 
     <Header />
 
-    <main id="contenido" class="flex-1">
+    <!--
+      tabindex="-1" turns the region into a focus target so the skip link moves
+      focus here; outline-none keeps the programmatic focus from drawing a ring
+      around the whole page.
+    -->
+    <main id="contenido" tabindex="-1" class="flex-1 outline-none">
       <slot />
     </main>
 
