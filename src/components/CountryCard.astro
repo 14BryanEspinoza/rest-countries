@@ -1,0 +1,50 @@
+---
+import { formatPopulation } from "@lib/format";
+import { withBase } from "@lib/paths";
+import { REGION_LABELS, type Country } from "@lib/schema";
+
+interface Props {
+  country: Country;
+  /**
+   * The first card in the listing is the largest contentful paint element, so
+   * it has to be discoverable and requested early instead of lazily.
+   */
+  eager?: boolean;
+}
+
+const { country, eager = false } = Astro.props;
+---
+
+<a
+  href={withBase(`/country/${country.code.toLowerCase()}`)}
+  class="block h-full overflow-hidden rounded-md bg-card shadow-card transition-transform duration-200 hover:-translate-y-1"
+>
+  <!-- Decorative: the heading below already names the country inside this link. -->
+  <img
+    src={country.flagSvg}
+    alt=""
+    width="320"
+    height="192"
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : undefined}
+    decoding="async"
+    class="aspect-[5/3] w-full object-cover"
+  />
+  <div class="px-6 pt-6 pb-10">
+    <h2 class="text-lg font-extrabold">{country.name}</h2>
+    <dl class="mt-4 space-y-1 text-sm">
+      <div class="flex gap-1">
+        <dt class="font-semibold">Población:</dt>
+        <dd>{formatPopulation(country.population)}</dd>
+      </div>
+      <div class="flex gap-1">
+        <dt class="font-semibold">Región:</dt>
+        <dd>{REGION_LABELS[country.region]}</dd>
+      </div>
+      <div class="flex gap-1">
+        <dt class="font-semibold">Capital:</dt>
+        <dd>{country.capital ?? "—"}</dd>
+      </div>
+    </dl>
+  </div>
+</a>

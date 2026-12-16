@@ -1,0 +1,31 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  class="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-md px-1 py-1 text-sm font-semibold text-ink transition-colors hover:text-muted"
+>
+  <!-- The visible label names the action, so it has to stay part of the
+       accessible name: WCAG 2.5.3, label in name. -->
+  <span class="sr-only">Cambiar el tema:</span>
+  <Icon
+    name="lucide:moon"
+    class="theme-toggle__icon-dark size-4"
+    aria-hidden="true"
+  />
+  <Icon
+    name="lucide:sun"
+    class="theme-toggle__icon-light size-4"
+    aria-hidden="true"
+  />
+  <span class="theme-toggle__label-dark">Modo oscuro</span>
+  <span class="theme-toggle__label-light">Modo claro</span>
+</button>
+
+<script>
+  import { initThemeToggle } from "@scripts/theme";
+
+  initThemeToggle();
+</script>

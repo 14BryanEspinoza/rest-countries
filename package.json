@@ -1,18 +1,68 @@
 {
-  "name": "Rest-Countries",
+  "name": "rest-countries",
+  "type": "module",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    
+  "description": "Explorador de países con Astro 7, TypeScript y Tailwind CSS v4.",
+  "author": "Bryan Espinoza",
+  "license": "MIT",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": "^22.22.3 || ^24.16.0 || >=26.3.0"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "packageManager": "pnpm@10.8.0",
+  "keywords": [
+    "astro",
+    "frontend-mentor",
+    "rest-countries",
+    "tailwindcss",
+    "typescript"
+  ],
+  "allowScripts": {
+    "esbuild": true
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepare": "husky",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "commitlint": "commitlint"
+  },
   "dependencies": {
-    "@tailwindcss/cli": "^4.1.11",
-    "jquery": "^3.7.1",
-    "tailwindcss": "^4.1.11"
+    "@astrojs/sitemap": "^3.7.4",
+    "@iconify-json/lucide": "^1.2.146",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.4.1",
+    "astro-icon": "^1.2.0",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.11",
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "@eslint/js": "^10.0.1",
+    "@lhci/cli": "~0.17.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.13.0",
+    "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-tailwindcss": "^4.4.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "~5.7.3",
+    "typescript-eslint": "^8.72.0",
+    "vitest": "^5.1.2"
   }
 }
