@@ -38,7 +38,7 @@ const nativeLanguage = getNativeLanguageTag(country);
   <div class="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 lg:px-20 lg:py-16">
     <a
       href={withBase("/")}
-      class="inline-flex h-12 items-center gap-2 rounded-md bg-card px-8 text-sm font-semibold shadow-card transition-opacity hover:opacity-70"
+      class="inline-flex h-12 items-center gap-2 rounded-md bg-card px-8 text-sm font-semibold shadow-card transition-colors hover:text-muted"
     >
       <Icon name="lucide:arrow-left" class="size-4" aria-hidden="true" />
       Volver
@@ -51,6 +51,8 @@ const nativeLanguage = getNativeLanguageTag(country);
           alt={`Bandera de ${country.name}`}
           width="560"
           height="373"
+          fetchpriority="high"
+          decoding="async"
           class="h-auto max-h-[400px] w-full object-contain"
         />
 
@@ -110,7 +112,7 @@ const nativeLanguage = getNativeLanguageTag(country);
               borders.map((border) => (
                 <a
                   href={withBase(`/country/${border.code.toLowerCase()}`)}
-                  class="rounded-md bg-card px-6 py-1.5 text-sm shadow-card transition-opacity hover:opacity-70"
+                  class="rounded-md bg-card px-6 py-1.5 text-sm shadow-card transition-colors hover:text-muted"
                 >
                   {border.name}
                 </a>

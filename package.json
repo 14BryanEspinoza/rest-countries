@@ -31,7 +31,9 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prepare": "husky"
+    "prepare": "husky",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "commitlint": "commitlint"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -45,11 +47,15 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.11",
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "~0.17.0",
     "@types/node": "^24.0.0",
     "eslint": "^10.13.0",
     "eslint-plugin-astro": "^3.2.1",
     "eslint-plugin-tailwindcss": "^4.4.0",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "prettier": "^3.9.10",

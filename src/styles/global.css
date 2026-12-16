@@ -139,6 +139,18 @@ html[data-theme="dark"] {
 }
 
 @layer components {
+  /* 250 cards cost about 800ms of style and layout even for the ones far
+     below the fold. `content-visibility: auto` skips that work until a card
+     approaches the viewport. The intrinsic size keeps the scrollbar honest
+     before a card is measured for the first time; the `auto` variant
+     remembers the real height afterwards, and engines that do not know it
+     fall back to the plain length above it. */
+  [data-country] {
+    content-visibility: auto;
+    contain-intrinsic-size: 380px;
+    contain-intrinsic-size: auto 380px;
+  }
+
   /* The toggle renders both states and lets the theme attribute pick one,
      so the label and icon never depend on JavaScript to stay in sync. */
   .theme-toggle__icon-light,

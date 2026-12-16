@@ -22,7 +22,7 @@ const {
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(
-  `${import.meta.env.BASE_URL}${SITE.ogImage}`,
+  `${import.meta.env.BASE_URL}${SITE.ogImage.path}`,
   Astro.site,
 );
 ---
@@ -46,14 +46,17 @@ const ogImage = new URL(
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical.href} />
         <meta property="og:image" content={ogImage.href} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={SITE.ogImageAlt} />
+        <meta property="og:image:width" content={String(SITE.ogImage.width)} />
+        <meta
+          property="og:image:height"
+          content={String(SITE.ogImage.height)}
+        />
+        <meta property="og:image:alt" content={SITE.ogImage.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={ogImage.href} />
-        <meta name="twitter:image:alt" content={SITE.ogImageAlt} />
+        <meta name="twitter:image:alt" content={SITE.ogImage.alt} />
       </>
     )}
     <meta name="generator" content={Astro.generator} />
@@ -70,6 +73,7 @@ const ogImage = new URL(
       type="font/woff2"
       crossorigin
     />
+    <!-- Keep these two values in sync with --page in src/styles/global.css. -->
     <meta
       name="theme-color"
       content="#fafafa"
@@ -83,20 +87,36 @@ const ogImage = new URL(
 
     <script is:inline>
       (() => {
+        // Mirrors --page. The stylesheet is not applied yet at this point, so
+        // the value cannot be read from the cascade; the module script in
+        // src/scripts/theme.ts keeps it in sync afterwards.
+        const THEME_COLORS = { light: "#fafafa", dark: "#202c37" };
+
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+
+          for (const meta of document.querySelectorAll(
+            'meta[name="theme-color"]',
+          )) {
+            meta.setAttribute("content", THEME_COLORS[theme]);
+          }
+        };
+
         try {
           const stored = localStorage.getItem("theme");
           const prefersDark = window.matchMedia(
             "(prefers-color-scheme: dark)",
           ).matches;
 
-          document.documentElement.dataset.theme =
+          applyTheme(
             stored === "light" || stored === "dark"
               ? stored
               : prefersDark
                 ? "dark"
-                : "light";
+                : "light",
+          );
         } catch {
-          document.documentElement.dataset.theme = "light";
+          applyTheme("light");
         }
       })();
     </script>

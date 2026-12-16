@@ -5,10 +5,11 @@ import { Icon } from "astro-icon/components";
 <button
   id="theme-toggle"
   type="button"
-  class="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-md px-1 py-1 text-sm font-semibold text-ink transition-opacity hover:opacity-70"
-  aria-label="Cambiar el tema de color"
-  aria-pressed="false"
+  class="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-md px-1 py-1 text-sm font-semibold text-ink transition-colors hover:text-muted"
 >
+  <!-- The visible label names the action, so it has to stay part of the
+       accessible name: WCAG 2.5.3, label in name. -->
+  <span class="sr-only">Cambiar el tema:</span>
   <Icon
     name="lucide:moon"
     class="theme-toggle__icon-dark size-4"
