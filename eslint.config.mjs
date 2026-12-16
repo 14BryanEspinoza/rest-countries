@@ -1,11 +1,12 @@
 import js from "@eslint/js";
 import eslintPluginAstro from "eslint-plugin-astro";
 import tailwind from "eslint-plugin-tailwindcss";
+import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default [
   {
-    ignores: ["dist/", ".astro/", "node_modules/"],
+    ignores: ["dist/", ".astro/", "node_modules/", ".lighthouse/"],
   },
 
   js.configs.recommended,
@@ -37,6 +38,23 @@ export default [
       "astro/no-set-html-directive": "error",
       "tailwindcss/classnames-order": "warn",
       "tailwindcss/no-custom-classname": "off",
+    },
+  },
+
+  {
+    // Tooling that runs in Node instead of in the browser bundle.
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: { ...globals.node },
+    },
+  },
+
+  {
+    // Lighthouse CI only loads CommonJS configs, even in an ESM package.
+    files: ["**/*.cjs"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: { ...globals.node },
     },
   },
 ];

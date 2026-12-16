@@ -4,6 +4,10 @@ dist/
 # generated types
 .astro/
 
+# lighthouse reports and the document root prepared for the audit
+.lighthouse/
+.lighthouseci/
+
 # dependencies
 node_modules/
 
