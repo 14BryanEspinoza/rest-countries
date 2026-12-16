@@ -1,5 +1,22 @@
 const STORAGE_KEY = "theme";
 
+/**
+ * The browser chrome colour cannot read a CSS variable, so it is mirrored from
+ * the live `--page` token once the stylesheet is applied. The pre-paint script
+ * in BaseLayout hardcodes the same two values because it runs before the CSS.
+ */
+const syncThemeColor = (): void => {
+  const pageColor = getComputedStyle(document.documentElement)
+    .getPropertyValue("--page")
+    .trim();
+
+  if (pageColor === "") return;
+
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.setAttribute("content", pageColor);
+  }
+};
+
 export function initThemeToggle(): void {
   const root = document.documentElement;
   const toggle = document.getElementById("theme-toggle");
@@ -11,6 +28,7 @@ export function initThemeToggle(): void {
   };
 
   sync();
+  syncThemeColor();
 
   toggle.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -24,5 +42,6 @@ export function initThemeToggle(): void {
     }
 
     sync();
+    syncThemeColor();
   });
 }
