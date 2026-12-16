@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import CountryCard from "@components/CountryCard.astro";
 import { buildSearchText, countries } from "@lib/countries";
+import { SORT_OPTIONS } from "@lib/explorer";
 import { REGIONS, REGION_LABELS } from "@lib/schema";
 ---
 
@@ -33,25 +34,47 @@ import { REGIONS, REGION_LABELS } from "@lib/schema";
       />
     </div>
 
-    <div class="relative">
-      <label class="sr-only" for="country-region">
-        Filtrar por región
-      </label>
-      <select
-        id="country-region"
-        data-explorer-region
-        class="h-14 w-full appearance-none rounded-lg bg-card pr-12 pl-6 text-sm font-semibold shadow-card sm:w-56"
-      >
-        <option value="">Filtrar por región</option>
-        {REGIONS.map((region) => (
-          <option value={region}>{REGION_LABELS[region]}</option>
-        ))}
-      </select>
-      <Icon
-        name="lucide:chevron-down"
-        class="pointer-events-none absolute top-1/2 right-6 size-4 -translate-y-1/2"
-        aria-hidden="true"
-      />
+    <div class="flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:items-center">
+      <div class="relative">
+        <label class="sr-only" for="country-region">
+          Filtrar por región
+        </label>
+        <select
+          id="country-region"
+          data-explorer-region
+          class="h-14 w-full appearance-none rounded-lg bg-card pr-12 pl-6 text-sm font-semibold shadow-card sm:w-56"
+        >
+          <option value="">Filtrar por región</option>
+          {REGIONS.map((region) => (
+            <option value={region}>{REGION_LABELS[region]}</option>
+          ))}
+        </select>
+        <Icon
+          name="lucide:chevron-down"
+          class="pointer-events-none absolute top-1/2 right-6 size-4 -translate-y-1/2"
+          aria-hidden="true"
+        />
+      </div>
+
+      <div class="relative">
+        <label class="sr-only" for="country-sort">
+          Ordenar por
+        </label>
+        <select
+          id="country-sort"
+          data-explorer-sort
+          class="h-14 w-full appearance-none rounded-lg bg-card pr-12 pl-6 text-sm font-semibold shadow-card sm:w-56"
+        >
+          {SORT_OPTIONS.map((option) => (
+            <option value={option.value}>{option.label}</option>
+          ))}
+        </select>
+        <Icon
+          name="lucide:chevron-down"
+          class="pointer-events-none absolute top-1/2 right-6 size-4 -translate-y-1/2"
+          aria-hidden="true"
+        />
+      </div>
     </div>
   </div>
 
@@ -60,20 +83,32 @@ import { REGIONS, REGION_LABELS } from "@lib/schema";
   </p>
 
   <ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-20">
-    {countries.map((country) => (
+    {countries.map((country, index) => (
       <li
         data-country
         data-region={country.region}
         data-search={buildSearchText(country)}
+        data-name={country.name}
+        data-population={country.population}
+        {...(country.area !== null ? { "data-area": country.area } : {})}
       >
-        <CountryCard country={country} />
+        <CountryCard country={country} eager={index === 0} />
       </li>
     ))}
   </ul>
 
-  <p hidden data-explorer-empty class="py-24 text-center text-muted">
-    No se encontraron países que coincidan con tu búsqueda.
-  </p>
+  <div hidden data-explorer-empty class="py-24 text-center">
+    <p class="text-muted">
+      No se encontraron países que coincidan con tu búsqueda o filtros.
+    </p>
+    <button
+      type="button"
+      data-explorer-clear
+      class="mt-6 inline-flex h-12 items-center rounded-md bg-card px-8 text-sm font-semibold shadow-card transition-colors hover:text-muted"
+    >
+      Limpiar filtros
+    </button>
+  </div>
 </section>
 
 <script>
