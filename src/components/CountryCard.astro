@@ -5,9 +5,14 @@ import { REGION_LABELS, type Country } from "@lib/schema";
 
 interface Props {
   country: Country;
+  /**
+   * The first card in the listing is the largest contentful paint element, so
+   * it has to be discoverable and requested early instead of lazily.
+   */
+  eager?: boolean;
 }
 
-const { country } = Astro.props;
+const { country, eager = false } = Astro.props;
 ---
 
 <a
@@ -20,7 +25,8 @@ const { country } = Astro.props;
     alt=""
     width="320"
     height="192"
-    loading="lazy"
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : undefined}
     decoding="async"
     class="aspect-[5/3] w-full object-cover"
   />

@@ -51,6 +51,8 @@ const nativeLanguage = getNativeLanguageTag(country);
           alt={`Bandera de ${country.name}`}
           width="560"
           height="373"
+          fetchpriority="high"
+          decoding="async"
           class="h-auto max-h-[400px] w-full object-contain"
         />
 
