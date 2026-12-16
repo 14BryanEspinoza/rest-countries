@@ -23,11 +23,8 @@ export function initThemeToggle(): void {
 
   if (!(toggle instanceof HTMLButtonElement)) return;
 
-  const sync = () => {
-    toggle.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-  };
-
-  sync();
+  // The button label is the action ("Modo oscuro"), so the state is not also
+  // exposed as aria-pressed: two contradictory signals confuse screen readers.
   syncThemeColor();
 
   toggle.addEventListener("click", () => {
@@ -41,7 +38,6 @@ export function initThemeToggle(): void {
       // Storage can be blocked; the theme still applies for this session.
     }
 
-    sync();
     syncThemeColor();
   });
 }
